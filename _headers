@@ -1,9 +1,15 @@
+# CSP: the app is inline-script based (self-unpacking bundle + k-* modules), so
+# 'unsafe-inline' is required — this policy does not stop inline-script XSS. What it
+# does: limits external script/style/font hosts, limits where data can be sent
+# (connect-src), and blocks plugins, <base> hijack, off-site form posts and framing.
+# Adding a new CDN or API host? Add it here or the browser will block it.
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' blob: https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: blob: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: data: https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com; frame-src 'self' blob: https://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 # Icons never change without a filename change → cache hard for a year so they
 # are fetched once and never re-downloaded.
